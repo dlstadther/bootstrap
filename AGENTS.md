@@ -51,6 +51,7 @@ cp -r ./dotfiles/.zsh* ~/
 ### Directory Structure
 
 - `dotfiles/` — shared config files mirroring `~/`; `scripts/install.sh` symlinks each file into place
+  - Exception: the symlink to `dotfiles/.claude/AGENTS.md` is `~/.claude/CLAUDE.md`, because Claude Code does not document `~/.claude/AGENTS.md`
 - `hosts/<machine>/` — machine-specific overrides; applied after shared dotfiles (detected via `hostname -s`)
 - `scripts/` — automation scripts (`install.sh`, `macos-defaults.sh`, `init-tmux.sh`)
 - `cli/` — `bs` CLI source (Go + Cobra); built to `~/.local/bin/bs` by `make install`

@@ -200,6 +200,52 @@ func TestRelPath(t *testing.T) {
 	}
 }
 
+func TestHomeRelPath(t *testing.T) {
+	tests := []struct {
+		name string
+		rel  string
+		want string
+	}{
+		{"global agent file gets the Claude Code name", ".claude/AGENTS.md", ".claude/CLAUDE.md"},
+		{"other file in the same directory", ".claude/settings.json", ".claude/settings.json"},
+		{"agent file in another directory", ".config/AGENTS.md", ".config/AGENTS.md"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := homeRelPath(tt.rel); got != tt.want {
+				t.Errorf("homeRelPath(%q) = %q, want %q", tt.rel, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestCheckDir_GlobalAgentFileLinkedAsClaudeMD_ReportsOK(t *testing.T) {
+	dotfiles := t.TempDir()
+	home := t.TempDir()
+	for _, dir := range []string{dotfiles, home} {
+		if err := os.MkdirAll(filepath.Join(dir, ".claude"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	src := filepath.Join(dotfiles, ".claude", "AGENTS.md")
+	if err := os.WriteFile(src, []byte("# AGENTS.md\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(src, filepath.Join(home, ".claude", "CLAUDE.md")); err != nil {
+		t.Fatal(err)
+	}
+
+	var checkErr error
+	out := captureStdout(t, func() { checkErr = checkDir(home, dotfiles, dotfiles, true) })
+
+	if checkErr != nil {
+		t.Fatalf("checkDir() error: %v", checkErr)
+	}
+	if want := "  OK        .claude/CLAUDE.md\n"; out != want {
+		t.Errorf("checkDir() output = %q, want %q", out, want)
+	}
+}
+
 func TestLinkMatches(t *testing.T) {
 	dir := t.TempDir()
 	src := filepath.Join(dir, "repo", "dotfiles", ".zshrc")
