@@ -123,6 +123,17 @@ git worktree remove ../<repo>-<task>
 git branch -d <task>
 ```
 
+## Pull requests
+
+Open a PR only when the user explicitly requests one. Then obey these rules:
+
+- Write the PR title as a [Conventional Commit](https://www.conventionalcommits.org), for example
+  `feat(bs): add status command`. The squash commit takes the PR title.
+- Write the PR description with the
+  [shared template](https://github.com/dlstadther/.github/blob/main/.github/PULL_REQUEST_TEMPLATE.md). Put text in
+  each section. Keep each section brief, but do not lose the meaning or the intent.
+- The `pr-check / format` check enforces both rules.
+
 ## CMUX Reference Material
 
 When working with CMUX (commands, API, configuration, or behavior), **always consult the latest published web documentation** at https://cmux.com/docs/api before answering or making changes.
