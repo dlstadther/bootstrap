@@ -36,6 +36,15 @@ cp -rf source dest          # NOT: cp -r source dest
 - `apt-get` - use `-y` flag
 - `brew` - use `HOMEBREW_NO_AUTO_UPDATE=1` env var
 
+## Pull requests
+
+- Write the PR title as a [Conventional Commit](https://www.conventionalcommits.org), for example
+  `feat(bs): add status command`. The squash commit takes the PR title.
+- Write the PR description with the
+  [shared template](https://github.com/dlstadther/.github/blob/main/.github/PULL_REQUEST_TEMPLATE.md). Put text in
+  each section. Keep each section brief, but do not lose the meaning or the intent.
+- The `pr-check / format` check enforces both rules.
+
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:7510c1e2 -->
 ## Beads Issue Tracker
 
