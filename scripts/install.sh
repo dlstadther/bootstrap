@@ -39,25 +39,13 @@ link_file() {
   echo "linked $target → $src"
 }
 
-# Print the path below $HOME for a source path below dotfiles/ or hosts/<machine>/.
-home_rel_path() {
-  case "$1" in
-    # Claude Code documents only ~/.claude/CLAUDE.md for global instructions. The repo must not contain
-    # a CLAUDE.md, or Claude Code ignores its AGENTS.md files. Keep in sync with homeRelPath in
-    # cli/internal/audit/audit.go.
-    .claude/AGENTS.md) echo ".claude/CLAUDE.md" ;;
-    *) echo "$1" ;;
-  esac
-}
-
 install_dir() {
   local dir="$1"
   local prefix="$2"
 
   while IFS= read -r -d '' src; do
     local rel="${src#$prefix/}"
-    local target
-    target="$HOME/$(home_rel_path "$rel")"
+    local target="$HOME/$rel"
     link_file "$src" "$target"
   done < <(find "$dir" -not -name '.gitkeep' -type f -print0)
 }

@@ -110,7 +110,6 @@ func checkDir(home, dir, prefix string, showAll bool) error {
 		if !ok {
 			continue
 		}
-		rel = homeRelPath(rel)
 		target := filepath.Join(home, rel)
 
 		info, statErr := os.Lstat(target)
@@ -148,19 +147,6 @@ func relPath(prefix, src string) (rel string, ok bool) {
 		return "", false
 	}
 	return src[len(prefix)+1:], true
-}
-
-// homeRelPath returns the path below the home dir for a source path below
-// dotfiles/ or hosts/<machine>/.
-//
-// Claude Code documents only ~/.claude/CLAUDE.md for global instructions. The
-// repo must not contain a CLAUDE.md, or Claude Code ignores its AGENTS.md
-// files. Keep in sync with home_rel_path in scripts/install.sh.
-func homeRelPath(rel string) string {
-	if rel == filepath.Join(".claude", "AGENTS.md") {
-		return filepath.Join(".claude", "CLAUDE.md")
-	}
-	return rel
 }
 
 // linkMatches reports whether a symlink at target with the given Readlink value
