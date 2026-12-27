@@ -6,6 +6,7 @@ idiomatic_version_file_enable_tools = ["python"]
 trusted_config_paths = ['["~/.superset/worktrees", "~/.claude/worktrees"]']
 
 [tools]
+aws-cli       = "2"
 bun           = "1"
 circleci      = "latest"
 go            = "1.26"
