@@ -45,8 +45,8 @@ Raise effort only for significant ambiguity or high risk.
 | Model | Effort | Use for |
 |-------|--------|---------|
 | Haiku 5.5 | high | Clear, explicit development tasks. Direct code searches. |
-| Sonnet 5.5 | high | Moderate development tasks. Somewhat vague investigations. |
-| Opus 5.5 | medium | Complex development across many files or modules. Significant ambiguity. |
+| Sonnet 5.6 | high | Moderate development tasks. Somewhat vague investigations. |
+| Opus 5.6 | medium | Complex development across many files or modules. Significant ambiguity. |
 
 ## Git
 
