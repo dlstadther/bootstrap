@@ -29,6 +29,15 @@
         "metadata": {
           "display": "slider"
         }
+      },
+      {
+        "id": "69eb9627-f102-4cc8-962e-7f01360db298",
+        "type": "separator"
+      },
+      {
+        "id": "20e7c52d-c784-42f2-a4e4-9e95504456d6",
+        "type": "session-name",
+        "rawValue": true
       }
     ],
     [
