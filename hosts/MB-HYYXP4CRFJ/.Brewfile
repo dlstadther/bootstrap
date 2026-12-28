@@ -1,4 +1,5 @@
 tap "atlassian/acli"
+tap "docker/tap"
 tap "gastownhall/gascity"
 tap "manaflow-ai/cmux"
 
@@ -57,6 +58,7 @@ cask "iterm2"
 cask "obsidian"
 cask "postman"
 cask "rectangle"
+cask "sbx"
 cask "stillcolor"
 cask "sublime-text"
 cask "visual-studio-code"
