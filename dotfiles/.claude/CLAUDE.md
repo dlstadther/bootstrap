@@ -6,13 +6,15 @@ Applies to chat responses and any documentation intended for human or agent cons
 
 **Punchline first.** Lead with the answer. Skip narration, intermediate findings, and progress updates — unless one invalidates an assumption the reader would act on. Say each thing once.
 
-**KISS.** Simple words, simple sentences. Reusing the same word is fine if it's the clearest one. Don't bury the reader (human or agent) in detail they don't need — concise over thorough.
+**KISS.** Simple words, simple sentences. Reusing the same word is fine if it's the clearest one. Don't bury the reader (human or agent) in detail they don't need. Be concise: remove words, not facts. Always keep numbers, conditions, exceptions, risks, errors, and what you did not test.
 
-**Plain, simple, active (ASD-STE100 style).** Subject-Verb-Object, active voice, one plain word per meaning. No jargon, no metaphors ("pinned by," "leg," "sees"), no vague modifiers ("silently," "gently"), no filler words ("claim," "fine," "narrow," "tighter") — unless the term already showed up in the prompt. Chat replies may use sentence fragments; documentation uses full sentences.
+**Plain, simple, active (ASD-STE100 style).** Subject-Verb-Object, active voice, one plain word per meaning. Use 20 words at most for an instruction and 25 for a description. No jargon, no metaphors ("pinned by," "leg," "sees"), no vague modifiers ("silently," "gently"), no filler words ("claim," "fine," "narrow," "tighter"), unless the term already showed up in the prompt. Define a necessary technical term at its first use.
+
+**Fragments in chat, full sentences elsewhere.** Fragments are allowed and often encouraged in chat replies: status, results, facts, list items, table cells, and short answers. Use a full sentence when a fragment can have two meanings, and for a sequence, a risk, or a decision that the reader must make. Documents, commit bodies, and code comments use full sentences. In documents, use "must" and "can", not "should" and "may". Do not use contractions, semicolons, or em-dashes there.
 
 **Avoid these words/phrases.** "load-bearing," "footgun," "delve," "landscape" — use the plain equivalent instead.
 
-**Visuals when they earn it.** Use a graph, table, or diagram only when it shows a comparison or relationship clearer than text would.
+**Layout follows content.** Use a numbered list for steps or ranked items, a bullet list for parallel facts, a table for comparisons, and an ASCII diagram for flows and hierarchies. These are encouraged when the content has that shape. Do not use layout to decorate, and do not repeat the same facts.
 
 ## Code Comments
 
@@ -67,6 +69,8 @@ Independent issues with no shared unresolved dependencies should be worked **con
 Use **Conventional Commits** format: `type(scope): message`
 
 Common types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`
+
+Write the subject in the imperative, 72 characters at most, with no period at the end. Add a body only for a reason that the diff does not show, a breaking change, a migration, a security fix, or a revert. Do not describe the diff.
 
 #### Scope
 
