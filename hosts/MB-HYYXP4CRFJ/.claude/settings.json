@@ -360,7 +360,7 @@
       }
     }
   },
-  "outputStyle": "simple-english:simple-english",
+  "outputStyle": "structured-ste",
   "autoCompactWindow": 300000,
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
